@@ -162,7 +162,7 @@ export default function AdminListaEspera() {
 
   return (
     <section className="card admin-card lista-espera-card">
-      <p className="label-up">Lista de espera (hostess)</p>
+      <p className="label-up">Lista de espera</p>
       <p className="muted small lista-espera-hint">
         Anota quien espera mesa. Los nuevos entran al final. «Sentar» quita la fila cuando ya
         tienen mesa.

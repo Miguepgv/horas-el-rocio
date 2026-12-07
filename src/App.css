@@ -1879,3 +1879,107 @@ a.install-app-modal-install-link {
   margin-top: 0;
 }
 
+.hostess-desk {
+  margin: 0 0 1.25rem;
+}
+
+.hostess-tabs {
+  margin-bottom: 0.75rem;
+}
+
+.hostess-hours-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hostess-hours-panel > .card {
+  margin: 0;
+}
+
+.admin-hostess-hint {
+  margin: 0 0 1rem;
+}
+
+.reserva-fecha-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 0.25rem;
+}
+
+.reserva-fecha-input {
+  max-width: 11rem;
+  margin-bottom: 0.85rem;
+}
+
+.reserva-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.reserva-add-row label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.reserva-notas-input {
+  resize: vertical;
+  min-height: 2.75rem;
+}
+
+.reserva-notas {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.reserva-edit-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem;
+}
+
+.reserva-mesa-input {
+  min-width: 0;
+}
+
+.reserva-item-done {
+  opacity: 0.78;
+}
+
+.reserva-estado-badge {
+  font-size: 0.95rem;
+}
+
+.reserva-estado-llegado {
+  background: color-mix(in srgb, #2f9e44 28%, transparent);
+}
+
+.reserva-estado-cancelada {
+  background: color-mix(in srgb, #c92a2a 22%, transparent);
+}
+
+.reserva-estado-label {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.reserva-done-block {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 520px) {
+  .reserva-add-row {
+    grid-template-columns: 1fr;
+  }
+}
+

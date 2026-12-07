@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo.jsx'
 import FichadoShiftRows from '../components/FichadoShiftRows.jsx'
 import ManageAdminsModal from '../components/ManageAdminsModal.jsx'
 import InstallAppHint from '../components/InstallAppHint.jsx'
+
+const HostessDesk = lazy(() => import('../components/HostessDesk.jsx'))
 import { APP_SCREEN_TITLE } from '../lib/brand.js'
 import { supabase } from '../lib/supabase'
 import { resolveAdminAccess } from '../lib/admin.js'
@@ -546,13 +548,16 @@ export default function InicioPage({ session, onSignOut }) {
 
       <InstallAppHint />
 
-      {!loadingData && !eventWorker && (
-        <p className="banner roster-hint">
-          No hay planilla para <strong>{email}</strong>. Consulta a tu encargado.
-        </p>
-      )}
+      {(() => {
+        const hoursBlock = (
+          <>
+            {!loadingData && !eventWorker && (
+              <p className="banner roster-hint">
+                No hay planilla para <strong>{email}</strong>. Consulta a tu encargado.
+              </p>
+            )}
 
-      <section className="card punch-card">
+            <section className="card punch-card">
         <p className="label-up">Hoy ({fmtDateEs(todayIso)})</p>
         <div className="today-sched">
           <div>
@@ -1004,6 +1009,18 @@ export default function InicioPage({ session, onSignOut }) {
           </div>
         )}
       </section>
+          </>
+        )
+
+        if (gate.loaded && gate.isAdmin) {
+          return (
+            <Suspense fallback={<p className="muted">Cargando…</p>}>
+              <HostessDesk defaultTab="espera" hoursContent={hoursBlock} />
+            </Suspense>
+          )
+        }
+        return hoursBlock
+      })()}
     </div>
   )
 }
